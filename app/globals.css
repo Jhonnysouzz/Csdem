@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@source "../app/**/*.{tsx,ts,jsx,js}";
+@source "../components/**/*.{tsx,ts,jsx,js}";
+
+@theme {
+  --color-bg-primary: #0a0a0f;
+  --color-bg-secondary: #0f0f1a;
+  --color-bg-card: #12121f;
+  --color-neon: #39ff14;
+}
+
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #0f0f1a;
+  --bg-card: #12121f;
+  --bg-card-hover: #16162a;
+  --border: #1e1e35;
+  --border-accent: #39ff14;
+  --neon: #39ff14;
+  --neon-dim: rgba(57, 255, 20, 0.15);
+  --neon-glow: rgba(57, 255, 20, 0.4);
+  --text-primary: #f0f0f0;
+  --text-secondary: #8888aa;
+  --text-muted: #55556a;
+  --red: #ff4444;
+  --yellow: #ffcc00;
+  --card: #12121f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--neon-dim); }
+
+.neon-text {
+  color: var(--neon);
+  text-shadow: 0 0 10px var(--neon-glow), 0 0 20px var(--neon-glow);
+}
+
+.neon-border {
+  border-color: var(--neon);
+  box-shadow: 0 0 10px var(--neon-glow), inset 0 0 10px rgba(57, 255, 20, 0.05);
+}
+
+.card-glow:hover {
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.08), 0 4px 24px rgba(0,0,0,0.4);
+}
+
+.logo-gradient {
+  background: linear-gradient(135deg, var(--neon), #00cc44);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes pulse-neon {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.pulse-neon { animation: pulse-neon 2s ease-in-out infinite; }
+
+@keyframes progress-shine {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, var(--neon) 0%, #80ff40 50%, var(--neon) 100%);
+  background-size: 200% 100%;
+  animation: progress-shine 2s linear infinite;
+}
+
+.table-row-hover:hover { background-color: rgba(57, 255, 20, 0.04); }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.3s ease-out; }
+
+.mobile-nav-open { transform: translateX(0); }
+.mobile-nav-closed { transform: translateX(-100%); }
